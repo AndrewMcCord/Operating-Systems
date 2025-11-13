@@ -81,47 +81,6 @@ void execute_builtin(char **args)
     }
 }
 
-/* Improved change_directory function that handles spaces
-void change_directory(char **args)
-{
-    if (args[1] == NULL)
-    {
-        // No argument, go to home directory
-        char *home = getenv("USERPROFILE");
-        if (home != NULL)
-        {
-            if (_chdir(home) != 0)
-            {
-                perror("cd");
-            }
-        }
-    }
-    else
-    {
-        // Combine all arguments to handle spaces in directory names
-        char path[MAX_COMMAND_LENGTH] = "";
-        for (int i = 1; args[i] != NULL; i++)
-        {
-            if (i > 1)
-            {
-                strcat(path, " ");
-            }
-            strcat(path, args[i]);
-        }
-
-        if (_chdir(path) != 0)
-        {
-            perror("cd");
-        }
-    }
-
-    // Update current directory
-    if (_getcwd(current_dir, sizeof(current_dir)) == NULL)
-    {
-        perror("getcwd");
-    }
-} */
-
 void change_directory(char **args)
 {
     if (args[1] == NULL)
@@ -230,22 +189,6 @@ void display_history()
     }
 }
 
-/* Parse command into arguments
-void parse_command(char *command, char **args)
-{
-    char *token;
-    int i = 0;
-
-    token = strtok(command, " \t\n");
-    while (token != NULL && i < MAX_ARGS - 1)
-    {
-        args[i] = token;
-        i++;
-        token = strtok(NULL, " \t\n");
-    }
-    args[i] = NULL;
-} */
-
 void parse_command(char *command, char **args)
 {
     char *token;
@@ -278,53 +221,6 @@ void parse_command(char *command, char **args)
     }
     args[i] = NULL;
 }
-
-/* Improved parse_command function that handles quoted arguments
-void parse_command(char *command, char **args)
-{
-    char *token;
-    int i = 0;
-    int in_quote = 0;
-    char *start = command;
-
-    while (*command && i < MAX_ARGS - 1)
-    {
-        if (*command == '"')
-        {
-            in_quote = !in_quote;
-            if (!in_quote)
-            {
-                // End of quoted string
-                *command = '\0';
-                args[i++] = start;
-                start = command + 1;
-            }
-            else
-            {
-                // Start of quoted string
-                start = command + 1;
-            }
-        }
-        else if (*command == ' ' && !in_quote)
-        {
-            // Space outside quotes - end of argument
-            if (command > start)
-            {
-                *command = '\0';
-                args[i++] = start;
-            }
-            start = command + 1;
-        }
-        command++;
-    }
-
-    // Handle last argument
-    if (command > start)
-    {
-        args[i++] = start;
-    }
-    args[i] = NULL;
-} */
 
 // Execute external commands (Windows)
 void execute_external_command(char **args)
